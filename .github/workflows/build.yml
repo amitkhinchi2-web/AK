@@ -9,14 +9,13 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Get repository files
+      - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Extract amitkaapp ZIP
-        run: |
-          unzip -o amitkaapp.zip -d extracted
+      - name: Extract ZIP file
+        run: unzip -o amitkaapp.zip -d extracted
 
-      - name: Check project files
+      - name: Check project folder
         run: |
           ls -la extracted/SchoolHelp_Android_Project
           test -f extracted/SchoolHelp_Android_Project/settings.gradle
@@ -32,7 +31,7 @@ jobs:
 
       - name: Install Android SDK components
         run: |
-          sdkmanager "platforms;android-35" "build-tools;35.0.0"
+          sdkmanager --install "platforms;android-35" "build-tools;35.0.0"
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
@@ -43,8 +42,12 @@ jobs:
         working-directory: extracted/SchoolHelp_Android_Project
         run: gradle assembleDebug
 
+      - name: Copy APK
+        working-directory: extracted/SchoolHelp_Android_Project
+        run: cp app/build/outputs/apk/debug/app-debug.apk "$GITHUB_WORKSPACE/app-debug.apk"
+
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: Amitkaapp-APK
-                    path: "extracted/SchoolHelp_Android_Project/app/build/outputs/apk/debug/app-debug.apk"
+          path: app-debug.apk
