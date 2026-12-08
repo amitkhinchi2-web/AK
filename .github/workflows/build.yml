@@ -42,10 +42,11 @@ jobs:
       - name: Build APK
         working-directory: extracted/SchoolHelp_Android_Project
         run: gradle assembleDebug
-
-      - name: Upload APK
+              - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: Amitkaapp-APK
-          path: extracted/SchoolHelp_Android_Project/app/build/outputs/apk/debug/ap
-          p-debug.apk
+          path: |
+            extracted/SchoolHelp_Android_Project/app/build/outputs/apk/debug/app-debug.apk
+
+
