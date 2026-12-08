@@ -44,7 +44,8 @@ jobs:
 
       - name: Copy APK
         working-directory: extracted/SchoolHelp_Android_Project
-        run: cp app/build/outputs/apk/debug/app-debug.apk "$GITHUB_WORKSPACE/app-debug.apk"
+        run: |
+          cp app/build/outputs/apk/debug/app-debug.apk "$GITHUB_WORKSPACE/app-debug.apk"
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
